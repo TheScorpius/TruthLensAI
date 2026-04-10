@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════
+   TruthLens Design System
+   ═══════════════════════════════════════════ */
+
+@theme {
+  --color-navy: #0F172A;
+  --color-navy-light: #1E293B;
+  --color-page-bg: #F8FAFC;
+  --color-fake-red: #DC2626;
+  --color-fake-bg: #FEF2F2;
+  --color-real-green: #16A34A;
+  --color-real-bg: #F0FDF4;
+  --color-cnn-teal: #0F9B8E;
+  --color-rnn-purple: #7C3AED;
+  --color-ann-amber: #D97706;
+  --color-demo-bg: #FDE68A;
+  --color-demo-text: #78350F;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+/* ═══ Base ═══ */
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-page-bg);
+  color: #1e293b;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ═══ Animations ═══ */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInScale {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes slideInLeft {
+  from { width: 0%; }
+}
+
+@keyframes drawCircle {
+  from { stroke-dashoffset: var(--circumference); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateX(100%); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes toast-out {
+  from { opacity: 1; transform: translateX(0); }
+  to { opacity: 0; transform: translateX(100%); }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+.animate-fade-in-scale {
+  animation: fadeInScale 0.4s ease-out forwards;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 1.5s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 1.5s linear infinite;
+}
+
+/* ═══ Score Ring Animation ═══ */
+.score-ring-circle {
+  transition: stroke-dashoffset 1.2s ease-out;
+}
+
+/* ═══ Confidence Bar Animation ═══ */
+.confidence-bar {
+  transition: width 0.8s ease-out;
+}
+
+/* ═══ Toast ═══ */
+.toast-enter {
+  animation: toast-in 0.3s ease-out forwards;
+}
+
+.toast-exit {
+  animation: toast-out 0.3s ease-in forwards;
+}
+
+/* ═══ Custom Scrollbar ═══ */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* ═══ Loading Step Transitions ═══ */
+.loading-step {
+  transition: all 0.4s ease-out;
+}
+
+.loading-step.pending {
+  opacity: 0.4;
+}
+
+.loading-step.active {
+  opacity: 1;
+}
+
+.loading-step.done {
+  opacity: 1;
+}
+
+/* ═══ Progress Bar ═══ */
+.progress-bar-fill {
+  transition: width 0.6s ease-out;
+}
+
+/* ═══ Glassmorphism Card ═══ */
+.glass-card {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* ═══ Hamburger Menu ═══ */
+.mobile-nav {
+  animation: fadeInUp 0.3s ease-out;
+}
