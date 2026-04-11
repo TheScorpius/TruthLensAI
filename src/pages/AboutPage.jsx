@@ -57,10 +57,10 @@ export default function AboutPage() {
       {/* ── SECTION 1: Pipeline flow ── */}
       <div>
         <h2 className="text-xl font-bold text-navy mb-8 text-center">The 3-Model Pipeline</h2>
-        <div className="flex flex-col sm:flex-row items-center gap-4">
+        <div className="flex flex-col sm:flex-row sm:items-stretch items-center gap-4">
           {models.map((m, i) => (
-            <div key={m.name} className="flex sm:flex-col items-center gap-4 sm:flex-1 w-full">
-              <div className={`flex-1 sm:w-full bg-white rounded-2xl border border-slate-100 shadow-sm p-6 border-t-4 ${m.border} text-center`}>
+            <div key={m.name} className="flex sm:flex-col items-center gap-4 sm:flex-1 w-full sm:h-auto">
+              <div className={`flex-1 sm:w-full h-full bg-white rounded-2xl border border-slate-100 shadow-sm p-6 border-t-4 ${m.border} text-center flex flex-col items-center`}>
                 <div className={`inline-flex p-3 rounded-xl ${m.bg} mb-3`}>
                   <m.Icon className={`w-6 h-6 ${m.text}`} />
                 </div>

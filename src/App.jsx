@@ -18,7 +18,7 @@ export default function App() {
         </Routes>
       </main>
       <footer className="bg-navy text-slate-400 text-center text-xs py-4 mt-8">
-        © 2024 TruthLens — AI-powered fake news detection. For educational purposes only.
+        © 2026 TruthLens — AI-powered fake news detection. For educational purposes only.
       </footer>
     </div>
   )
