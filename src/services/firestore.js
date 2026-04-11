@@ -1,7 +1,7 @@
 import { db } from '../config/firebase';
 import {
   collection,
-  addDoc,
+  setDoc,
   doc,
   getDoc,
   query,
@@ -19,7 +19,12 @@ const COLLECTION = 'analyses';
  */
 export async function saveAnalysis(userId, data) {
   try {
-    const docRef = await addDoc(collection(db, COLLECTION), {
+    // Generate a new document reference to get the ID immediately
+    const docRef = doc(collection(db, COLLECTION));
+    
+    // Save to Firestore in the background (optimistic UI pattern)
+    // We intentionally don't await this so the UI updates instantly
+    setDoc(docRef, {
       userId,
       headline: data.headline,
       sourceType: data.sourceType,
@@ -33,7 +38,10 @@ export async function saveAnalysis(userId, data) {
       sourceCredibility: data.sourceCredibility,
       explanations: data.explanations,
       createdAt: serverTimestamp(),
+    }).catch(error => {
+      console.error('Background sync failed:', error);
     });
+
     return docRef.id;
   } catch (error) {
     console.error('Error saving analysis:', error);

@@ -4,6 +4,7 @@ import { analyzeNews } from '../services/gemini.js'
 import LoadingPipeline from '../components/LoadingPipeline.jsx'
 import ResultPanel from '../components/ResultPanel.jsx'
 import { useToast } from '../context/ToastContext.jsx'
+import { useAnalysis } from '../context/AnalysisContext.jsx'
 
 const DEMO = {
   headline: "Celebrity endorses miracle cure that doctors don't want you to know",
@@ -20,18 +21,19 @@ export default function AnalyzerPage() {
   const topRef = useRef(null)
   const resultsRef = useRef(null)
 
-  const [imageMode, setImageMode] = useState('url')   // 'url' | 'upload'
-  const [headline, setHeadline] = useState('')
-  const [articleBody, setArticleBody] = useState('')
-  const [imageUrl, setImageUrl] = useState('')
-  const [imageFile, setImageFile] = useState(null)
-  const [sourceUrl, setSourceUrl] = useState('')
-  const [sourceType, setSourceType] = useState('Unknown')
-  const [demoActive, setDemoActive] = useState(false)
-
-  const [phase, setPhase] = useState('idle')    // 'idle' | 'loading' | 'result'
-  const [loadingStep, setLoadingStep] = useState(0)
-  const [result, setResult] = useState(null)
+  const {
+    imageMode, setImageMode,
+    headline, setHeadline,
+    articleBody, setArticleBody,
+    imageUrl, setImageUrl,
+    imageFile, setImageFile,
+    sourceUrl, setSourceUrl,
+    sourceType, setSourceType,
+    demoActive, setDemoActive,
+    phase, setPhase,
+    loadingStep, setLoadingStep,
+    result, setResult
+  } = useAnalysis()
 
   const canAnalyze = headline.trim().length > 0 && phase === 'idle'
 
