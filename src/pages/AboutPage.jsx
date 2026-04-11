@@ -56,23 +56,44 @@ export default function AboutPage() {
 
       {/* ── SECTION 1: Pipeline flow ── */}
       <div>
-        <h2 className="text-xl font-bold text-navy mb-8 text-center">The 3-Model Pipeline</h2>
-        <div className="flex flex-col sm:flex-row sm:items-stretch items-center gap-4">
+        <h2 className="text-xl font-bold text-navy mb-8 text-center">
+          The 3-Model Pipeline
+        </h2>
+
+        <div className="flex flex-col sm:flex-row sm:items-stretch items-stretch gap-4">
           {models.map((m, i) => (
-            <div key={m.name} className="flex sm:flex-col items-center gap-4 sm:flex-1 w-full sm:h-auto">
-              <div className={`flex-1 sm:w-full h-full bg-white rounded-2xl border border-slate-100 shadow-sm p-6 border-t-4 ${m.border} text-center flex flex-col items-center`}>
-                <div className={`inline-flex p-3 rounded-xl ${m.bg} mb-3`}>
-                  <m.Icon className={`w-6 h-6 ${m.text}`} />
+            <div
+              key={m.name}
+              className="flex sm:flex-col items-stretch gap-4 sm:flex-1 w-full h-full"
+            >
+              {/* Card */}
+              <div
+                className={`flex-1 sm:w-full h-full min-h-[260px] bg-white rounded-2xl border border-slate-100 shadow-sm p-6 border-t-4 ${m.border} text-center flex flex-col items-center justify-between`}
+              >
+                {/* Top Content */}
+                <div className="flex flex-col items-center">
+                  <div className={`inline-flex p-3 rounded-xl ${m.bg} mb-3`}>
+                    <m.Icon className={`w-6 h-6 ${m.text}`} />
+                  </div>
+
+                  <p className={`font-bold text-sm ${m.text}`}>{m.name}</p>
+                  <p className="text-xs text-slate-400 mb-2">{m.short}</p>
                 </div>
-                <p className={`font-bold text-sm ${m.text}`}>{m.name}</p>
-                <p className="text-xs text-slate-400 mb-2">{m.short}</p>
-                <p className="text-xs text-slate-600 leading-relaxed">{m.description}</p>
+
+                {/* Bottom Content */}
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  {m.description}
+                </p>
               </div>
+
+              {/* Mobile Arrow */}
               {i < models.length - 1 && (
                 <div className="sm:hidden flex items-center justify-center">
                   <ArrowRight className="w-5 h-5 text-slate-300" />
                 </div>
               )}
+
+              {/* Desktop Arrow */}
               {i < models.length - 1 && (
                 <ArrowRight className="hidden sm:block w-5 h-5 text-slate-300 shrink-0 -mx-2 mt-[-20px]" />
               )}
