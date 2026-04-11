@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext.jsx'
-import { getUserAnalyses } from '../services/firestore.js'
+import { listenUserAnalyses } from '../services/firestore.js'
 import { ChevronDown, ChevronUp, Clock, ArrowRight, BarChart2 } from 'lucide-react'
 import ExplainabilityCard from '../components/ExplainabilityCard.jsx'
 import ConfidenceBar from '../components/ConfidenceBar.jsx'
@@ -26,11 +26,24 @@ export default function HistoryPage() {
 
   useEffect(() => {
     if (!user) return
-    setLoading(true)
-    getUserAnalyses(user.uid)
-      .then(setAnalyses)
-      .catch(e => setError(e.message))
-      .finally(() => setLoading(false))
+    
+    // Set loading only if we have no cached data yet
+    if (analyses.length === 0) {
+      setLoading(true)
+    }
+
+    const unsubscribe = listenUserAnalyses(user.uid, (data, err) => {
+      if (err) {
+        setError(err)
+      } else {
+        setAnalyses(data)
+        setError(null)
+      }
+      setLoading(false)
+    })
+
+    // Clean up the listener when the user leaves the page or logs out
+    return () => unsubscribe()
   }, [user])
 
   if (authLoading) {

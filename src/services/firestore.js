@@ -9,6 +9,8 @@ import {
   orderBy,
   getDocs,
   serverTimestamp,
+  onSnapshot,
+  limit
 } from 'firebase/firestore';
 
 const COLLECTION = 'analyses';
@@ -88,4 +90,30 @@ export async function getAnalysisById(docId) {
     console.error('Error fetching analysis:', error);
     throw new Error('Failed to load result.');
   }
+}
+
+/**
+ * Real-time listener for user analyses with pagination limit.
+ * Returns an unsubscribe function to be called on component unmount.
+ */
+export function listenUserAnalyses(userId, callback, limitCount = 30) {
+  const q = query(
+    collection(db, COLLECTION),
+    where('userId', '==', userId),
+    orderBy('createdAt', 'desc'),
+    limit(limitCount)
+  );
+
+  return onSnapshot(q, (snapshot) => {
+    const data = snapshot.docs.map((d) => ({
+      id: d.id,
+      ...d.data(),
+      createdAt: d.data().createdAt?.toDate?.()?.toISOString() || new Date().toISOString(),
+    }));
+    // Pass the instantaneous data to the frontend
+    callback(data, null);
+  }, (error) => {
+    console.error('Snapshot listener error:', error);
+    callback(null, error.message);
+  });
 }
